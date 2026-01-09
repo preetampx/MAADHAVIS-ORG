@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#ff6600">
+  <title>Product Details | UrbanWear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">UrbanWear</div>
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <div class="categories-dropdown">
+      <a href="shop.html">Categories</a>
+      <div class="categories-menu">
+        <a href="shop.html?category=all">All Categories</a>
+        <a href="shop.html?category=men">Men</a>
+        <a href="shop.html?category=women">Women</a>
+        <a href="shop.html?category=hoodies">Hoodies</a>
+        <a href="shop.html?category=jackets">Jackets</a>
+      </div>
+    </div>
+    <a href="wishlist.html">Wishlist <span class="wishlist-count" id="wishlist-count">0</span></a>
+    <a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a>
+  </nav>
+</header>
+
+<div class="product-detail-container" id="product-detail">
+  <div class="product-detail-images">
+    <div class="main-image">
+      <img id="product-main-image" src="" alt="Product Image">
+    </div>
+    <div class="thumbnail-images" id="thumbnail-images">
+      <!-- Thumbnails will be added dynamically -->
+    </div>
+  </div>
+
+  <div class="product-detail-info">
+    <span class="category-badge" id="product-category"></span>
+    <h1 id="product-name"></h1>
+    <div class="product-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">(4.5) 120 Reviews</span>
+    </div>
+    <div class="product-price">
+      <span id="product-price"></span>
+      <span class="original-price" id="product-original-price"></span>
+      <span class="discount-badge" id="product-discount"></span>
+    </div>
+    
+    <div class="product-description">
+      <h3>Description</h3>
+      <p id="product-description-text"></p>
+    </div>
+
+    <div class="product-specs">
+      <h3>Product Details</h3>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>Material:</strong>
+          <span id="product-material"></span>
+        </div>
+        <div class="spec-item">
+          <strong>Care Instructions:</strong>
+          <span id="product-care"></span>
+        </div>
+        <div class="spec-item">
+          <strong>Fit:</strong>
+          <span id="product-fit"></span>
+        </div>
+        <div class="spec-item">
+          <strong>Color:</strong>
+          <span id="product-color"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="size-selector-large">
+      <label><strong>Select Size</strong> <span class="size-guide-link">Size Guide</span></label>
+      <div class="size-options" id="product-size-options">
+        <!-- Size options will be added dynamically -->
+      </div>
+    </div>
+
+    <div class="product-actions">
+      <button class="btn btn-large" id="add-to-cart-btn">Add to Cart</button>
+      <button class="wishlist-btn-large" id="wishlist-btn-large">
+        <svg fill="currentColor" viewBox="0 0 20 20">
+          <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+        </svg>
+        <span>Add to Wishlist</span>
+      </button>
+    </div>
+
+    <div class="product-features">
+      <div class="feature-item">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+          <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/>
+        </svg>
+        <span>Free Shipping</span>
+      </div>
+      <div class="feature-item">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+        </svg>
+        <span>Easy Returns</span>
+      </div>
+      <div class="feature-item">
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+        </svg>
+        <span>Secure Payment</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 UrbanWear. All rights reserved.</p>
+  <p>Fashion that defines you</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#ff6600">
+  <title>Checkout | UrbanWear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">UrbanWear</div>
+  <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <div class="categories-dropdown">
+      <a href="shop.html">Categories</a>
+      <div class="categories-menu">
+        <a href="shop.html?category=all">All Categories</a>
+        <a href="shop.html?category=men">Men</a>
+        <a href="shop.html?category=women">Women</a>
+        <a href="shop.html?category=hoodies">Hoodies</a>
+        <a href="shop.html?category=jackets">Jackets</a>
+      </div>
+    </div>
+    <a href="wishlist.html">Wishlist <span class="wishlist-count" id="wishlist-count">0</span></a>
+    <a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a>
+  </nav>
+</header>
+
+<h2 class="page-title">Checkout</h2>
+
+<div class="checkout-container">
+  <div class="checkout-form">
+    <h2>Shipping Information</h2>
+    <form id="checkout-form" onsubmit="handleCheckout(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" name="firstName" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" name="lastName" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="address">Street Address *</label>
+        <input type="text" id="address" name="address" required>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+          <label for="state">State *</label>
+          <input type="text" id="state" name="state" required>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="zipCode">ZIP Code *</label>
+          <input type="text" id="zipCode" name="zipCode" required>
+        </div>
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <select id="country" name="country" required>
+            <option value="India">India</option>
+            <option value="USA">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+          </select>
+        </div>
+      </div>
+      
+      <h2 style="margin-top: 40px; margin-bottom: 20px;">Payment Information</h2>
+      
+      <div class="form-group">
+        <label for="cardNumber">Card Number *</label>
+        <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date *</label>
+          <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+        </div>
+        <div class="form-group">
+          <label for="cvv">CVV *</label>
+          <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="cardName">Name on Card *</label>
+        <input type="text" id="cardName" name="cardName" required>
+      </div>
+      
+      <button type="submit" class="btn btn-block">Place Order</button>
+    </form>
+  </div>
+  
+  <div class="order-summary">
+    <h2>Order Summary</h2>
+    <div id="order-items"></div>
+    <div class="order-total">
+      <span>Total</span>
+      <span id="order-total">₹0</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 UrbanWear. All rights reserved.</p>
+  <p>Fashion that defines you</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  updateCartCount();
+  updateWishlistCount();
+  loadCheckoutSummary();
+  
+  // Format card number
+  document.getElementById('cardNumber').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\s/g, '');
+    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+    e.target.value = formattedValue;
+  });
+  
+  // Format expiry date
+  document.getElementById('expiryDate').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+      value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    }
+    e.target.value = value;
+  });
+  
+  // Only numbers for CVV
+  document.getElementById('cvv').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  });
+</script>
+</body>
+</html>
